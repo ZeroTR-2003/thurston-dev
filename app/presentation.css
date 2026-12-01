@@ -1,0 +1,106 @@
+.folio-page { color: var(--text); }
+.folio-head { padding-block: 36px 32px; }
+.folio-head > p { margin-top: 16px; }
+.folio-meta { font-size: 13px; }
+.kai-story { isolation:isolate; position:relative; padding-block:32px; }
+.kai-surface { position:absolute; z-index:-1; inset:0; max-width:808px; margin-inline:auto; background:var(--soft); border-radius:12px; }
+.kai-story h2 span { display:block; }
+.kai-detail { display:grid; grid-template-columns: .9fr 1fr; align-items:center; gap:clamp(2rem,6vw,6rem); margin-top:24px; }
+.kai-image,.service-image,.stack-photo,.inline-photo,.gallery-fallback span { background-position:center; background-size:cover; }
+.kai-image { aspect-ratio: 4/3; border-radius:.75rem; }
+.folio-page dl > div { display:grid; grid-template-columns:minmax(6rem,.65fr) 1.6fr; gap:1rem; border-top:1px solid var(--line); padding-block:1.1rem; }
+.folio-page dt { color:var(--strong); font-weight:500; }
+.folio-page dd { margin:0; }
+.photo-lines { width:min(460px,calc(100% - 48px)); margin:64px auto; color:var(--strong); }
+.photo-line { font-size:clamp(1.125rem,1rem + .6vw,1.375rem); line-height:1.65; }
+.inline-photo { display:inline-block; width:calc(clamp(2rem,8vw,4.5rem) * var(--open,1)); height:.84em; vertical-align:baseline; border-radius:3px; }
+.cylinder { text-align:left; }
+.cylinder .folio-meta { margin-top:.65rem; }
+.cylinder-media { position:relative; height:clamp(17rem,46vw,31rem); }
+.cylinder canvas { position:absolute; inset:0; width:100%; height:100%; touch-action:pan-y pinch-zoom; cursor:grab; }
+.cylinder canvas:active { cursor:grabbing; }
+.gallery-fallback { height:100%; display:flex; align-items:center; justify-content:center; }
+.gallery-fallback span { height:50%; flex:1; }
+.gallery-controls { display:flex; justify-content:center; gap:1.4rem; }
+.gallery-controls button,.folio-link { color:var(--strong); text-decoration:underline; text-underline-offset:.25em; cursor:pointer; }
+.gallery-controls button { min-height:44px; font-size:.875rem; }
+.service-section { margin-top:clamp(4rem,10vw,9rem); }
+.service-section .folio-head { padding-block:0 24px; }
+.service-pin { margin-bottom:24px; perspective:1200px; }
+.service-sheet { position:relative; overflow:hidden; display:grid; gap:1rem; justify-items:center; align-content:center;
+  min-height:min(66svh,37rem); border-radius:1rem; padding:2rem; background:var(--soft); text-align:center; }
+.service-sheet h3,.folio-project h2 { font:inherit; font-weight:500; color:var(--strong); }
+.service-image { width:min(330px,70%); height:clamp(6rem,21vh,13rem); border-radius:.5rem; }
+.service-sheet p { max-width:45ch; }
+.folio-project { display:grid; grid-template-columns:1.15fr .85fr; gap:2rem; align-items:center; padding:clamp(1.5rem,4vw,4rem);
+  border:1px solid var(--line); border-radius:1.3rem; background:var(--paper); margin-bottom:1.25rem; transform-origin:50% 0; }
+.folio-project:nth-child(even) { background:#f2f2ef; }
+.stack-lede { margin-block:12px; }
+.folio-project .folio-meta { margin-bottom:.7rem; }
+.folio-project .folio-link { display:inline-block; margin-top:1.25rem; }
+.stack-photo { width:100%; height:100%; min-height:12rem; border-radius:.6rem; }
+.work-index { padding-top:5rem; }
+.work-index h2 { margin-bottom:24px; }
+.case-page { padding-top:36px; }
+.case-page header { margin-block:24px; }
+.case-page header .title { margin-top:8px; }
+.case-page > p { margin-block:16px; }
+.case-page h2 { margin-top:3rem; }
+@media (prefers-reduced-motion:no-preference) {
+  .kai-story.in-view h2 span { animation:kai-lines 1s var(--glide) backwards; }
+  .motion-on .kai-surface { transform:translateY(calc((1 - var(--sweep,1)) * 60px)) skewY(calc((1 - var(--sweep,1)) * 8deg)); }
+  @keyframes kai-lines { from { clip-path:inset(0 0 100%); transform:translateY(.8em); } to { clip-path:inset(0); transform:none; } }
+  @media(min-height:620px) {
+    .motion-on .service-pin { position:sticky; top:80px; }
+    .motion-on .service-sheet { transform:scale(calc(1 - var(--pin-progress,0)*.25)) rotate(calc(var(--tilt,0)*5deg)) rotateX(calc(var(--tilt,0)*40deg)); }
+    .motion-on .service-sheet::after { content:""; position:absolute; inset:0; background:black; opacity:calc(var(--pin-progress,0)*.4); pointer-events:none; }
+  }
+}
+.stack-track.is-stacked { height:400svh; }
+.is-stacked .stack-stage { height:100svh; position:sticky; top:80px; padding-top:0; overflow:clip; }
+.is-stacked .project-deck { position:relative; height:clamp(20rem,50svh,28rem); isolation:isolate; }
+.is-stacked .folio-project { position:absolute; inset:0; margin:0; }
+.is-stacked .folio-project:nth-child(1) { z-index:5; }
+.is-stacked .folio-project:nth-child(2) { z-index:4; }
+.is-stacked .folio-project:nth-child(3) { z-index:3; }
+.is-stacked .folio-project:nth-child(4) { z-index:2; }
+.is-stacked .folio-project:nth-child(5) { z-index:1; }
+@media(max-width:699px) {
+  .kai-detail { grid-template-columns:1fr; }
+  .folio-project { grid-template-columns:1fr; gap:1.4rem; }
+  .stack-photo { min-height:8rem; max-height:12rem; aspect-ratio:2.4; }
+  .folio-page dl > div { grid-template-columns:1fr; gap:.3rem; }
+}
+@media(prefers-reduced-motion:reduce) { .pause-gallery { display:none; } }
+
+.stack-photo, .service-image { background-color: #efeeea; background-size: contain; background-repeat: no-repeat; }
+.case-image { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: .75rem; background: var(--soft); }
+.case-image img { object-fit: contain; }
+
+.folio-project > .project-brand,
+.case-page > .project-brand { aspect-ratio: 16 / 10; }
+.folio-project > .project-brand { align-self: center; }
+.case-page > .project-brand { max-height: 24rem; }
+.case-copy { display: grid; gap: .8rem; margin-block: 1.25rem 1.5rem; }
+.case-copy .folio-link { justify-self: start; }
+.case-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 15rem;
+  margin-top: 1.5rem;
+  color: var(--text);
+  background: var(--soft);
+  border-radius: 14px;
+  font-size: 13px;
+}
+.work-index dt { display: flex; align-items: center; gap: .65rem; }
+.work-index dt .project-brand { flex: 0 0 70px; aspect-ratio: 7 / 4; border-radius: 6px; }
+.work-index dt .brand-type { font-size: clamp(.43rem, 14cqw, .72rem); }
+@media (max-width: 540px) {
+  .work-index dt { align-items: flex-start; flex-direction: column; }
+  .work-index dt .project-brand { flex: none; width: 70px; }
+}
+
+
+.work-index dt .brand-symbol { display: none; }
+.work-index dt .brand-atom-type { font-size: .65rem; }
